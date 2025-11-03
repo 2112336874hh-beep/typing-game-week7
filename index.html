@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>Typing Game — Class Version</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <header class="header">
+        <h1 class="title">Typing Game!</h1>
+        <p class="subtitle">Practice typing with a quote from Sherlock Holmes.</p>
+      </header>
+
+      <div class="pillrow">
+        <span id="status" class="pill">Ready</span>
+        <span id="best" class="pill">Best: -</span>
+      </div>
+
+      <p id="quote" class="quote"></p>
+      <p id="message" class="message"></p>
+
+      <div class="row">
+        <input id="typed-value" type="text" aria-label="current word" placeholder="여기에 입력…" disabled>
+        <button id="start" type="button">Start</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Result Modal -->
+  <dialog id="resultDialog" class="tg-dialog">
+    <form method="dialog" class="tg-dialog__form">
+      <h3 class="tg-dialog__title">Result</h3>
+
+      <div class="tg-grid">
+        <div class="tg-card">
+          <div class="tg-card__label">This Round</div>
+          <p id="resultText" class="tg-card__value">-</p>
+        </div>
+        <div class="tg-card">
+          <div class="tg-card__label">Best</div>
+          <p id="bestText" class="tg-card__value">-</p>
+        </div>
+      </div>
+
+      <menu class="tg-actions">
+        <button value="close" class="tg-btn">Close</button>
+        <button id="restart" class="tg-btn tg-btn--primary">Restart</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="./script.js"></script>
+</body>
+</html>

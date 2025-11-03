@@ -1,0 +1,157 @@
+:root{
+  --bg:#0b1020;
+  --bg2:#0f172a;
+  --card:#0e1426cc;
+  --ink:#e5e7eb;
+  --muted:#9ca3af;
+  --accent:#f59e0b;
+}
+
+/* page */
+*{box-sizing:border-box;}
+html,body{height:100%}
+body{
+  margin:0;
+  background: radial-gradient(1000px 800px at 20% 10%, #101b3a 0%, #0b1020 40%, #060913 100%);
+  color:var(--ink);
+  font:16px/1.6 system-ui;
+}
+.page{
+  display:grid;
+  place-items:center;
+  min-height:100vh;
+  padding:24px;
+}
+
+/* panel */
+.card{
+  width:min(760px,100%);
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.08);
+  padding:26px 22px 22px;
+  box-shadow:0 20px 70px rgba(0,0,0,.45);
+}
+
+/* header */
+.header{text-align:center;margin-bottom:10px}
+.title{margin:0 0 6px;font-size:30px;font-weight:800}
+.subtitle{margin:0;color:var(--muted)}
+
+/* pills */
+.pillrow{display:flex;gap:8px;justify-content:center;margin:12px 0 8px}
+.pill{
+  padding:6px 10px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* quote */
+.quote{
+  min-height:72px;
+  padding:14px;
+  margin:8px 0 4px;
+  border:1px dashed rgba(255,255,255,.14);
+  border-radius:12px;
+  background:#0b1222;
+}
+.quote span{
+  padding:2px 4px;border-radius:6px;
+  transition:background .15s ease,color .15s ease;
+}
+.quote .highlight{
+  background:var(--accent);
+  color:#111827;
+  font-weight:700;
+}
+.message{text-align:center;color:var(--muted);min-height:22px}
+
+/* input + button */
+.row{display:flex;gap:10px;justify-content:center;margin-top:10px}
+input{
+  width:min(460px,70vw);
+  padding:12px 14px;
+  background:#0b1020;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.15);
+  color:var(--ink);
+}
+button{
+  padding:12px 16px;
+  background:#1f2937;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.15);
+  color:var(--ink);
+  cursor:pointer;
+}
+button:hover{transform:translateY(-1px);transition:.15s}
+
+/* === 动效：课堂安全版 === */
+input.ok{
+  border-color:#22c55e;
+  background-color:rgba(34,197,94,0.08);
+  transform:scale(1.015);
+  transition:.15s;
+}
+input.error{
+  background-color:rgba(239,68,68,.12);
+  border-color:#ef4444;
+  transition:.15s;
+}
+input.pulse{
+  animation:pulse .18s ease-out;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.03)}
+  100%{transform:scale(1)}
+}
+
+/* modal */
+#resultDialog::backdrop{
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(2px);
+}
+.tg-dialog{
+  border:none;
+  padding:0;
+  border-radius:16px;
+  animation:fadeIn .15s ease-out;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(3px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+.tg-dialog__form{
+  background:white;
+  border-radius:16px;
+  border:1px solid #e5e7eb;
+  padding:18px;
+  color:#111827;
+}
+.tg-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:10px 0 6px;
+}
+.tg-card{
+  background:#f9fafb;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:12px;
+}
+.tg-card__label{font-size:12px;color:#6b7280;margin-bottom:4px}
+.tg-card__value{margin:0;font-size:20px;font-weight:800}
+.tg-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.tg-btn{
+  padding:10px 14px;
+  border-radius:10px;
+  border:1px solid #e5e7eb;
+  cursor:pointer;
+}
+.tg-btn--primary{background:#111827;color:white;border-color:#111827}
